@@ -49,7 +49,7 @@ alias bdump="brew bundle dump --brews --casks --taps --cargo --force"
 export PATH="$HOME/.opencode/bin:$PATH"
 
 # go
-export PATH="$PATH:$(go env GOPATH)/bin"
+export PATH="$(go env GOPATH)/bin:$PATH"
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
@@ -61,6 +61,9 @@ export PATH="$HOME/Developer/flutter/bin:$PATH"
 
 # android
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$PATH:$ANDROID_HOME/emulator"
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
-export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
+export PATH="$ANDROID_HOME/emulator:$PATH"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+
+# libpq
+export PATH="$(brew --prefix libpq)/bin:$PATH"
