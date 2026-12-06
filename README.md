@@ -18,7 +18,6 @@ Personal configuration files for my development environment. The configurations 
   - `karabiner/` - Keyboard customization for Cantonese input (UIO/JKL swap)
   - `mise/` - Runtime version manager (Node 26.12.1, czg, npm-check-updates, corepack hook)
   - `opencode/` - OpenCode agent instructions (`AGENTS.md`)
-- `.dsh/` - DeepSeek Harness agent instructions (`AGENTS.md`)
 - `.ssh/` - SSH client config (1Password agent, OrbStack)
 - `.gitconfig` - Git config with SSH commit signing via 1Password
 - `.zshrc` - Zsh config (Oh My Zsh, autosuggestions, syntax highlighting, zoxide, uv, mise, 1Password agent, aliases, OpenCode, Go, pyenv, Flutter, Android SDK)
