@@ -1,7 +1,7 @@
 [tools]
-node = "26.12.1"
+node = "lts"
 "npm:czg" = "latest"
-"npm:npm-check-updates" = "22.2.7"
+pnpm = "latest"
 
-[hooks]
-postinstall = 'npx corepack enable'
+[settings]
+idiomatic_version_file_enable_tools = ["node", "pnpm", "npm", "yarn"]
