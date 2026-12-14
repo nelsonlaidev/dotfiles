@@ -1,6 +1,6 @@
 tap "axodotdev/tap"
 tap "goreleaser/tap"
-tap "nelsonlaidev/tap", trusted: { casks: ["scoutly"] }
+tap "nelsonlaidev/tap"
 # Cross-platform make
 brew "cmake"
 # Dependency manager for Cocoa projects
@@ -9,10 +9,16 @@ brew "cocoapods"
 brew "dust"
 # Command-line tool to interact with exercism.io
 brew "exercism"
+# General-purpose data compression with high compression ratio
+brew "xz"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
 # Modern, maintained replacement for ls
 brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -27,12 +33,14 @@ brew "git-delta"
 brew "gnupg"
 # Fast linters runner for Go
 brew "golangci-lint"
+# OpenType text shaping engine
+brew "harfbuzz"
 # Handy way to save and run project-specific commands
 brew "just"
-# Fast and powerful Git hooks manager for any type of projects
-brew "lefthook"
-# General-purpose data compression with high compression ratio
-brew "xz"
+# Postgres C API library
+brew "libpq"
+# High-performance theorem prover
+brew "z3"
 # Next-gen compiler infrastructure
 brew "llvm"
 # Polyglot runtime manager (asdf rust clone)
@@ -61,14 +69,22 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Shippable application packaging for Rust
 brew "axodotdev/tap/cargo-dist", trusted: true
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Geist Mono patched with Nerd Fonts developer icons
+cask "font-geist-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Release engineering, simplified
 cask "goreleaser/tap/goreleaser", trusted: true
 # Customise mouse behavior
 cask "linearmouse"
+# Open-source cross-platform alternative to AirDrop
+cask "localsend"
 # AI coding agent desktop client
 cask "opencode-desktop"
+# Fast website auditing tool
+cask "nelsonlaidev/tap/scoutly", trusted: true
 cargo "cargo-binstall"
 cargo "cargo-edit"
 cargo "cargo-insta"
