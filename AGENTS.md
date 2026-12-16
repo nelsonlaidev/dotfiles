@@ -22,6 +22,22 @@
 - If a commit fails during SSH signing or a Git operation fails over SSH, a possible cause is that the user missed or forgot to approve the SSH permission prompt from 1Password.
 - When SSH signing or authentication fails, tell the user about the failure and the possible 1Password approval issue instead of switching to HTTPS. Do not change Git remote URLs as a workaround.
 
+## Code Style
+
+- Follow the existing code style and nearby implementation patterns.
+- Add reasonable blank lines between statements and logical blocks to keep the code readable.
+
+### TypeScript
+
+- Explain why a lint rule is disabled in a separate comment immediately above
+  the disable directive. Omit the inline `--` description.
+- Component functions must accept a named `props` parameter rather than
+  destructuring props in the function signature. Destructure inside the function
+  body when needed.
+- When using a `render` prop, keep the element passed to it self-closing and
+  place children on the component receiving the prop. For example:
+  `<DialogTrigger render={<Button />}>Sign in</DialogTrigger>`.
+
 ## Repository Exploration
 
 Before creating any new function, class, hook, utility, adapter, wrapper, or service:
