@@ -25,7 +25,7 @@
 ## Code Style
 
 - Follow the existing code style and nearby implementation patterns.
-- Add reasonable blank lines between statements and logical blocks to keep the code readable.
+- Use blank lines to separate statements and logical blocks when they improve readability. Apply this thoughtfully based on context rather than as a fixed rule.
 
 ### TypeScript
 
