@@ -14,13 +14,16 @@ Personal configuration files for my development environment. The configurations 
 
 - `.config/`
   - `1Password/` - SSH agent config (Developer vault)
-  - `ghostty/` - GPU-accelerated terminal emulator (GeistMono Nerd Font, vesper theme, 70% opacity)
+  - `ghostty/` - GPU-accelerated terminal emulator (GeistMono Nerd Font Mono with PingFang TC fallback, vesper theme, 80% opacity)
   - `karabiner/` - Keyboard customization for Cantonese input (UIO/JKL swap)
-  - `mise/` - Runtime version manager (Node 26.12.1, czg, npm-check-updates, corepack hook)
+  - `mise/` - Runtime version manager (Node 26.15.1, czg, pnpm, idiomatic version files)
   - `opencode/` - OpenCode agent instructions (`AGENTS.md`)
+- `.codex/` - Codex agent instructions (`AGENTS.md` symlink)
+- `.gemini/` - Gemini agent instructions (`AGENTS.md` symlink)
 - `.ssh/` - SSH client config (1Password agent, OrbStack)
 - `.gitconfig` - Git config with SSH commit signing via 1Password
-- `.zshrc` - Zsh config (Oh My Zsh, autosuggestions, syntax highlighting, zoxide, uv, mise, 1Password agent, aliases, OpenCode, Go, pyenv, Flutter, Android SDK)
+- `.zprofile` - Zsh login shell config (Homebrew, OrbStack, 1Password SSH agent)
+- `.zshrc` - Zsh config (Homebrew, Bun, OpenCode, Go, Flutter, Android SDK, libpq, uv, history, completions, mise, zoxide, aliases, eza, Starship, autosuggestions, syntax highlighting)
 - `.zshenv` - Environment variables (Rust; Homebrew, Bun, pnpm, fnm and `~/.local/bin` only when running under the Antigravity agent)
 - `.stowrc` - Stow target (`~/`)
 - `.stow-local-ignore` - Files excluded from stow symlinking

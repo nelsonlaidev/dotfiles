@@ -1,69 +1,99 @@
-# oh my zsh
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="robbyrussell"
-zstyle ':omz:update' mode auto
-zstyle ':omz:update' frequency 3
-plugins=(git)
-source $ZSH/oh-my-zsh.sh
+# PATH
+typeset -U path PATH
 
-# zsh autosuggestions
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Homebrew
+if [[ -z "$HOMEBREW_PREFIX" ]]; then
+	eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
 
-# zsh syntax highlighting
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# brew
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+# Bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# zoxide
-if [[ "$CLAUDECODE" != "1" ]]; then
-	eval "$(zoxide init zsh)"
-	alias cd="z"
-fi
-
-# uv
-. "$HOME/.local/bin/env"
-
-# mise
-eval "$(mise activate zsh)"
-
-# 1Password
-export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-
-# history
-# do not record commands that start with a space
-setopt HIST_IGNORE_SPACE
-
-# aliases
-alias cz="czg"
-alias ls="eza -la --git --no-permissions --no-user --no-time --no-filesize"
-alias tree="eza --tree"
-alias bdump="brew bundle dump --brews --casks --taps --cargo --force"
-
-# opencode
+# OpenCode
 export PATH="$HOME/.opencode/bin:$PATH"
 
-# go
-export PATH="$(go env GOPATH)/bin:$PATH"
+# Go
+export PATH="${GOPATH:-$HOME/go}/bin:$PATH"
 
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
-
-# flutter
+# Flutter
 export PATH="$HOME/Developer/flutter/bin:$PATH"
 
-# android
+# Android
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export PATH="$ANDROID_HOME/emulator:$PATH"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 
 # libpq
-export PATH="$(brew --prefix libpq)/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/libpq/bin:$PATH"
+
+# uv
+export PATH="$HOME/.local/bin:$PATH"
+
+# History
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=10000
+
+setopt HIST_IGNORE_SPACE
+setopt HIST_IGNORE_DUPS
+setopt SHARE_HISTORY
+
+# Completions
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select
+
+# Bun completions
+[[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+
+# mise
+if (($+commands[mise])); then
+	eval "$(mise activate zsh)"
+fi
+
+# zoxide
+if (($+commands[zoxide])); then
+	eval "$(zoxide init zsh --cmd cd)"
+fi
+
+# Aliases
+alias cz='czg'
+alias bdump='brew bundle dump --brews --casks --taps --cargo --force'
+
+# Git aliases
+alias g='git'
+alias ga='git add'
+alias gaa='git add --all'
+alias gc='git commit --verbose'
+alias gcmsg='git commit --message'
+alias gp='git push'
+alias gl='git pull'
+alias gst='git status'
+alias gd='git diff'
+alias gf='git fetch'
+alias gb='git branch'
+alias gco='git checkout'
+alias gsw='git switch'
+
+# eza
+if (($+commands[eza])); then
+	alias ls='eza --icons=auto --group-directories-first'
+	alias ll='ls -l --git'
+	alias la='ls -la --git'
+	alias lt='ls --tree --level=2'
+	alias tree='ls --tree'
+fi
+
+# Starship
+if (($+commands[starship])); then
+	eval "$(starship init zsh)"
+fi
+
+# Zsh autosuggestions
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+# Zsh syntax highlighting
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

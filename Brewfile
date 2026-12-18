@@ -1,6 +1,8 @@
 tap "axodotdev/tap"
 tap "goreleaser/tap"
 tap "nelsonlaidev/tap"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
 # Cross-platform make
 brew "cmake"
 # Dependency manager for Cocoa projects
@@ -49,12 +51,12 @@ brew "mise"
 brew "nasm"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
-# Python version management
-brew "pyenv"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Autoformat shell script source code
 brew "shfmt"
+# Cross-shell prompt for astronauts
+brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
 # Display directories as trees (with optional color/HTML output)
@@ -90,11 +92,5 @@ cargo "cargo-edit"
 cargo "cargo-insta"
 cargo "cargo-llvm-cov"
 cargo "cargo-shear"
-cargo "cargo-tarpaulin"
-cargo "cargo-watch"
-cargo "dprint"
-cargo "rustfinity"
-cargo "rustlings"
-cargo "taplo-cli"
 cargo "typos-cli"
 cargo "watchexec-cli"
