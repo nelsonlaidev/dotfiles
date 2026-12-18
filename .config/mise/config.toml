@@ -1,5 +1,5 @@
 [tools]
-node = "lts"
+node = "26.15.1"
 "npm:czg" = "latest"
 pnpm = "latest"
 
