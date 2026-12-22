@@ -45,6 +45,10 @@ autoload -Uz compinit
 compinit
 
 zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list \
+	'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' \
+	'r:|=*' \
+	'l:|=* r:|=*'
 
 # Bun completions
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
