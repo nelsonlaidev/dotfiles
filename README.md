@@ -24,7 +24,7 @@ Personal configuration files for my development environment. The configurations 
 - `.gitconfig` - Git config with SSH commit signing via 1Password
 - `.zprofile` - Zsh login shell config (Homebrew, OrbStack, 1Password SSH agent)
 - `.zshrc` - Zsh config (Homebrew, Bun, OpenCode, Go, Flutter, Android SDK, libpq, uv, history, completions, mise, zoxide, aliases, eza, Starship, autosuggestions, syntax highlighting)
-- `.zshenv` - Environment variables (Rust; Homebrew, Bun, pnpm, fnm and `~/.local/bin` only when running under the Antigravity agent)
+- `.zshenv` - Environment variables (Rust)
 - `.stowrc` - Stow target (`~/`)
 - `.stow-local-ignore` - Files excluded from stow symlinking
 - `Brewfile` - Homebrew bundle (formulae and casks)
