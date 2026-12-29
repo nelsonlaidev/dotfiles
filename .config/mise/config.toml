@@ -1,6 +1,8 @@
 [tools]
 node = "26.15.1"
 "npm:czg" = "latest"
+"npm:portless" = "latest"
+"npm:typescript-language-server" = "latest"
 pnpm = "latest"
 
 [settings]
