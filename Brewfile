@@ -1,6 +1,7 @@
 tap "axodotdev/tap"
 tap "goreleaser/tap"
 tap "nelsonlaidev/tap"
+tap "subcloak/tap"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Cross-platform make
@@ -19,6 +20,8 @@ brew "exiftool"
 brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
@@ -37,6 +40,8 @@ brew "gnupg"
 brew "golangci-lint"
 # OpenType text shaping engine
 brew "harfbuzz"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # Handy way to save and run project-specific commands
 brew "just"
 # Postgres C API library
@@ -53,6 +58,8 @@ brew "nasm"
 brew "poppler"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
 # Autoformat shell script source code
 brew "shfmt"
 # Cross-shell prompt for astronauts
@@ -71,8 +78,12 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Shippable application packaging for Rust
 brew "axodotdev/tap/cargo-dist", trusted: true
+# Command-line interface for 1Password
+cask "1password-cli"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
+# HTTPS debugging proxy, API client and MCP server
+cask "subcloak/tap/cloak-proxy", trusted: true
 # Geist Mono patched with Nerd Fonts developer icons
 cask "font-geist-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
