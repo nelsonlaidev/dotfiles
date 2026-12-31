@@ -1,5 +1,6 @@
 [tools]
 node = "26.15.1"
+"npm:cf" = "latest"
 "npm:czg" = "latest"
 "npm:portless" = "latest"
 "npm:typescript-language-server" = "latest"
