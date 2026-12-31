@@ -1,2 +1,5 @@
 [[ssh-keys]]
 vault = "Developer"
+
+[[ssh-keys]]
+vault = "Infrastructure"
