@@ -38,6 +38,8 @@
   op run --environment "$(jq -r '.ENVIRONMENT_ID' .op-config.json)" -- <command>
   ```
 
+- If `opr` is available on `PATH` (from `~/.local/bin/opr`), you can run `opr <command>` instead; it searches upward for `.op-config.json` and executes the same `op run --environment` command.
+
 - Avoid printing secret values directly or passing `--no-masking` unless explicitly required.
 - If `op run` fails due to authentication or authorization, notify the user (a 1Password approval prompt may need to be accepted).
 

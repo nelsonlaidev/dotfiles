@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+set -eu
+
+find_op_config() {
+	dir="$PWD"
+	while :; do
+		if [ -f "$dir/.op-config.json" ]; then
+			printf '%s\n' "$dir/.op-config.json"
+			return 0
+		fi
+		parent="$(dirname "$dir")"
+		if [ "$parent" = "$dir" ]; then
+			return 1
+		fi
+		dir="$parent"
+	done
+}
+
+if [ "$#" -eq 0 ]; then
+	echo "Usage: opr <command> [args...]" >&2
+	exit 1
+fi
+
+config_file="$(find_op_config)" || {
+	echo "opr: .op-config.json not found in $PWD or any parent directory" >&2
+	exit 1
+}
+
+env_id="$(jq -r '.ENVIRONMENT_ID // empty' "$config_file")"
+if [ -z "$env_id" ]; then
+	echo "opr: ENVIRONMENT_ID missing or empty in $config_file" >&2
+	exit 1
+fi
+
+exec op run --environment "$env_id" -- "$@"
