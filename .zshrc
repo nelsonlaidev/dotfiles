@@ -40,6 +40,10 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 
+# Word navigation
+autoload -Uz select-word-style
+select-word-style normal
+
 # History prefix search
 autoload -Uz up-line-or-beginning-search
 autoload -Uz down-line-or-beginning-search
