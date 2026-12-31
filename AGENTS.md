@@ -22,6 +22,25 @@
 - If a commit fails during SSH signing or a Git operation fails over SSH, a possible cause is that the user missed or forgot to approve the SSH permission prompt from 1Password.
 - When SSH signing or authentication fails, tell the user about the failure and the possible 1Password approval issue instead of switching to HTTPS. Do not change Git remote URLs as a workaround.
 
+## Environment Variables
+
+- When a project contains a `.op-config.json` file with an `ENVIRONMENT_ID` field:
+
+  ```json
+  {
+    "ENVIRONMENT_ID": "..."
+  }
+  ```
+
+- Inject the environment variables into a command using `op run --environment` with that ID:
+
+  ```sh
+  op run --environment "$(jq -r '.ENVIRONMENT_ID' .op-config.json)" -- <command>
+  ```
+
+- Avoid printing secret values directly or passing `--no-masking` unless explicitly required.
+- If `op run` fails due to authentication or authorization, notify the user (a 1Password approval prompt may need to be accepted).
+
 ## Code Style
 
 - Follow the existing code style and nearby implementation patterns.
